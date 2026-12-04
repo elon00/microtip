@@ -1,12 +1,9 @@
+-- Grounded in microtip (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def microtipUnitCostWei : Nat := 100000
+def microtipMaxCap : Nat := 10000
+def microtipDecimals : Nat := 18
+inductive MicrotipErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
